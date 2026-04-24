@@ -47,19 +47,19 @@ ENV GOOGLE_PLACES_API_KEY=placeholder \
 
 RUN set -eux; \
         mkdir -p /home/node/.openclaw; \
-        cat > /home/node/.openclaw/openclaw.json <<'EOF'
-{
-    "channels": {
-        "discord": { "token": "placeholder" },
-        "slack": { "enabled": true }
-    },
-    "plugins": {
-        "entries": {
-            "voice-call": { "enabled": true }
-        }
-    }
-}
-EOF
+        printf '%s\n' \
+        '{' \
+        '  "channels": {' \
+        '    "discord": { "token": "placeholder" },' \
+        '    "slack": { "enabled": true }' \
+        '  },' \
+        '  "plugins": {' \
+        '    "entries": {' \
+        '      "voice-call": { "enabled": true }' \
+        '    }' \
+        '  }' \
+        '}' \
+        > /home/node/.openclaw/openclaw.json
 
 RUN set -eux; \
         for bin in \
