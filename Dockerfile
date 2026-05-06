@@ -9,7 +9,7 @@ RUN set -eux; \
         mv /go/bin/xurls /go/bin/xurl; \
     fi
 
-FROM ghcr.io/openclaw/openclaw:latest
+FROM ghcr.io/openclaw/openclaw:v2026.5.3-1
 
 # Install system-level binaries required by your skills
 USER root
