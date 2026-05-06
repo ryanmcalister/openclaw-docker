@@ -1,0 +1,44 @@
+image:
+  base: ghcr.io/openclaw/openclaw:v2026.5.3
+
+runtime:
+  config_mount: /home/node/.openclaw
+  secrets_source: env_or_secret_manager
+
+enabled_skills:
+  - name: summarize
+    binary: summarize
+    install:
+      type: npm
+      package: "@steipete/summarize"
+      version: "0.14.1"
+  - name: blogwatcher
+    binary: blogwatcher
+    install:
+      type: go
+      module: github.com/Hyaxia/blogwatcher/cmd/blogwatcher
+      version: v0.0.3
+  - name: xurl
+    binary: xurl
+    install:
+      type: go
+      module: mvdan.cc/xurls/v2/cmd/xurls
+      version: v2.6.0
+  - name: clawhub
+    binary: clawhub
+    install:
+      type: npm
+      package: clawhub
+      version: "0.12.3"
+
+apt_packages:
+  - ffmpeg
+  - gh
+  - jq
+  - ripgrep
+  - tmux
+  - curl
+  - git
+
+audit:
+  command: openclaw security audit --deep
